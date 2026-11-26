@@ -2,7 +2,6 @@ import 'server-only';
 
 import { periodFor, previousPeriodFor } from '../format';
 import { getPartner, PARTNER_ORDER } from '../partners';
-import { rainProvider } from '../providers/rain';
 import { roobetProvider } from '../providers/roobet';
 import { buildEntries } from '../providers/shared';
 import type { Leaderboard, LeaderboardProvider, PartnerId, Period } from '../types';
@@ -15,7 +14,6 @@ import type { Leaderboard, LeaderboardProvider, PartnerId, Period } from '../typ
 
 const PROVIDERS: Record<PartnerId, LeaderboardProvider> = {
   roobet: roobetProvider,
-  rain: rainProvider,
 };
 
 /**

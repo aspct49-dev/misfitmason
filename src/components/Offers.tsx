@@ -1,4 +1,4 @@
-import { formatAmount, formatSplit } from '@/lib/format';
+import { formatMoney } from '@/lib/format';
 import { PARTNERS, PARTNER_ORDER } from '@/lib/partners';
 import { CopyCode } from './CopyCode';
 
@@ -41,7 +41,7 @@ export function Offers() {
               <ul className="offer-rows">
                 <li>
                   <span>Prize pool per period</span>
-                  <b>{formatAmount(p.prizePool, p.currency)}</b>
+                  <b>{formatMoney(p.prizePool)}</b>
                 </li>
                 <li>
                   <span>Paid places</span>
@@ -49,7 +49,7 @@ export function Offers() {
                 </li>
                 <li>
                   <span>Split</span>
-                  <b>{p.comingSoon ? 'TBA' : formatSplit(p.prizeTable, p.currency)}</b>
+                  <b>{p.comingSoon ? 'TBA' : p.prizeTable.map((x) => `$${x}`).join(' / ')}</b>
                 </li>
                 <li>
                   <span>Minimum to qualify</span>
